@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor Winding Calculator — Step 2</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1> Motor Winding Calculator</h1>
+    <span class="badge">Professional Tool</span>
+  </header>
+
+  <!-- PROGRESS BAR -->
+ <div class="progress-bar">
+  <div class="progress-step done" style="cursor:pointer" onclick="window.location='/'">
+    <span class="num">Step 1</span>Pole Calculator
+  </div>
+  <div class="progress-step active">
+    <span class="num">Step 2</span>Winding Table
+  </div>
+</div>
+  <!-- MAIN -->
+  <div class="container">
+
+    <!-- INPUT CARD -->
+    <div class="card">
+      <div class="card-title">
+        <div class="icon">⚙</div>
+        Winding Inputs
+      </div>
+
+      <div class="fields-grid">
+        <div class="field">
+          <label for="slots">Number of slots (S)</label>
+          <input type="number" id="slots" placeholder="e.g. 36" min="6" max="144" step="1" />
+          <span class="hint">Total stator slots</span>
+        </div>
+        <div class="field">
+          <label for="poles">Number of poles (P)</label>
+          <select id="poles" onchange="handlePoleChange(this)">
+            <option value="">-- Select poles --</option>
+            <option value="2">2 poles</option>
+            <option value="4">4 poles</option>
+            <option value="6">6 poles</option>
+            <option value="8">8 poles</option>
+            <option value="10">10 poles</option>
+            <option value="12">12 poles</option>
+            <option value="other">✏️ Write by itself...</option>
+          </select>
+          <input
+            type="number"
+            id="poles-custom"
+            placeholder="Enter any even number"
+            min="1" 
+            style="display:none; margin-top:8px; width:100%; padding:9px 12px;
+                   border:1px solid #d0d7e3; border-radius:7px; font-size:14px;"
+          />
+          <span class="hint">Must be an even number</span>
+        </div>
+        <div class="field">
+          <label for="phases">Phases (M)</label>
+          <select id="phases">
+            <option value="">-- Select phases --</option>
+            <option value="3">3-phase </option>
+            <option value="1">1-phase </option>
+          </select>
+          <span class="hint">Number of phases</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-calculate">⟳ Calculate</button>
+        <button class="btn btn-secondary" id="btn-reset">✖ Reset</button>
+        <button class="btn btn-export hidden" id="btn-export">⬇ Export PDF</button>
+      </div>
+    </div>
+
+    <!-- ALERT -->
+    <div id="alert-area"></div>
+
+    <!-- KEY PARAMETERS -->
+    <div class="card hidden" id="results-card">
+      <div class="card-title">
+        <div class="icon">📈</div>
+        Key Parameters
+      </div>
+      <div class="metrics-grid" id="metrics"></div>
+    </div>
+
+    <!-- WINDING TABLE -->
+    <div class="card hidden" id="table-card">
+      <div class="card-title">
+        <div class="icon">📊</div>
+        Winding Distribution Table
+      </div>
+      <div class="table-wrap">
+        <table id="winding-table">
+          <thead id="table-head"></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SLOT MAP -->
+    <div class="card hidden" id="vis-card">
+      <div class="card-title">
+        <div class="icon">□</div>
+        Slot Assignment Map
+      </div>
+      <div class="slot-vis" id="slot-vis"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <!-- WINDING DIAGRAM -->
+    <div class="card hidden" id="diagram-card">
+      <div class="card-title">
+        <div class="icon">〰</div>
+        Winding Diagram
+      </div>
+      <div id="winding-diagram"></div>
+    </div>
+
+  </div>
+
+  <footer><p>Motor Winding Calculator — Step 2 of 5</p></footer>
+
+  <script src="{{ url_for('static', filename='winding.js') }}"></script>
+  <script src="{{ url_for('static', filename='export.js') }}"></script>
+</body>
+</body>
+</html>
